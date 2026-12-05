@@ -2,5 +2,5 @@
   "name": "GitHub PR ダッシュボード",
   "description": "複数の GitHub リポジトリからオープンな Pull Request をブラウザだけでまとめて一覧表示するツール",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }

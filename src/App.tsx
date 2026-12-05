@@ -20,7 +20,8 @@ import {
 } from './utils/repositories';
 
 function getCardElementId(repo: string): string {
-  return `repo-card-${repo.replace(/[^A-Za-z0-9_-]/g, '_')}`;
+  // encodeURIComponent keeps distinct repo names distinct (e.g. "a/b-c" vs "a/b.c").
+  return `repo-card-${encodeURIComponent(repo)}`;
 }
 
 export default function App() {
