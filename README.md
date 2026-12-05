@@ -2,31 +2,31 @@
 
 All your open PRs, one browser tab. No gh, no backend — just the GitHub API.
 
-複数の GitHub リポジトリのオープンな Pull Request を、ブラウザだけで一覧表示するダッシュボードです。
-ターミナル版の `pr-dash`（`gh` + Python rich）を、Google AI Studio で Web アプリにしたものです。
+A dashboard that lists open pull requests across multiple GitHub repositories, entirely in the browser.
+It is a web version of `pr-dash`, a terminal tool built with `gh` and Python rich, made with Google AI Studio.
 
-## できること
+## Features
 
-- 登録したリポジトリのオープンな PR を、リポジトリごとのカードで一覧表示
-- PR 番号・タイトルから GitHub の PR ページを開く
-- ボットの PR（dependabot など）を薄く表示、または除外
-- 対象リポジトリを JSON で読み込み・書き出し（`{"repositories": ["owner/repo"]}`）
+- Lists open pull requests for your repositories, one card per repository
+- Opens the pull request on GitHub from its number or title
+- Dims or hides pull requests from bots such as Dependabot
+- Imports and exports the repository list as JSON (`{"repositories": ["owner/repo"]}`)
 
-## 使い方
+## Usage
 
-1. 対象リポジトリを1件ずつ追加するか、JSON を貼り付けて読み込みます。
-2. private リポジトリを含める場合は、GitHub のトークンを入力します。public リポジトリだけならトークンは不要です。
-3. 「更新」を押します。
+1. Add repositories one by one, or paste JSON to import them.
+2. To include private repositories, enter a GitHub token. Public repositories need no token.
+3. Click Refresh.
 
-## トークンの扱い
+## Token handling
 
-- トークンはメモリ上にだけ保持し、localStorage・Cookie・URL には保存しません。
-- 送信先は `https://api.github.com` だけで、呼ぶのは読み取りの `GET /repos/{owner}/{repo}/pulls` だけです。
-- localStorage に保存するのは、対象リポジトリの一覧だけです。
+- The token is kept in memory only. It is never saved to localStorage, cookies, or the URL.
+- It is sent only to `https://api.github.com`, and the only call is the read-only `GET /repos/{owner}/{repo}/pulls`.
+- Only the repository list is saved in localStorage.
 
-## 開発
+## Development
 
-依存は `.npmrc` のレジストリから取得します。
+Dependencies are fetched from the registry set in `.npmrc`.
 
 ```bash
 npm ci
